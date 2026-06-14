@@ -3,6 +3,11 @@ namespace ConnectFour;
 public class GameState
 {
 
+	public record Move(int Turn, int Player, int Column, byte Row);
+
+	public List<Move> Moves { get; private set; } = new List<Move>();
+
+
 	static GameState()
 	{
 		CalculateWinningPlaces();
@@ -159,20 +164,38 @@ public class GameState
 		// Check for a current win
 		if (CheckForWin() != 0) throw new ArgumentException("Game is over");
 
-		// Check the column
+		// Check the column (top of column full)
 		if (TheBoard[column] != 0) throw new ArgumentException("Column is full");
 
 		// Drop the piece in
 		var landingSpot = column;
-		for (var i=column;i<42;i+=7)
+		for (var i = column; i < 42; i += 7)
 		{
-			if (TheBoard[landingSpot + 7] != 0) break;
+			// if next spot below is occupied, stop
+			if (i + 7 < 42 && TheBoard[i + 7] != 0)
+			{
+				landingSpot = i;
+				break;
+			}
+			// if at bottom row, this is the landing spot
+			if (i + 7 >= 42)
+			{
+				landingSpot = i;
+				break;
+			}
+			// otherwise continue falling
 			landingSpot = i;
 		}
 
-		TheBoard[landingSpot] = PlayerTurn;
+		var player = PlayerTurn;
+		TheBoard[landingSpot] = player;
 
-		return ConvertLandingSpotToRow(landingSpot);
+		var row = ConvertLandingSpotToRow(landingSpot);
+
+		// record the move (turn number is count of pieces after this move)
+		Moves.Add(new Move(TheBoard.Count(x => x != 0), player, column, row));
+
+		return row;
 
 	}
 
@@ -180,6 +203,7 @@ public class GameState
 
 	public void ResetBoard() {
 		TheBoard = new List<int>(new int[42]);
+		Moves = new List<Move>();
 	}
 
 	private byte ConvertLandingSpotToRow(int landingSpot)

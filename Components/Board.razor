@@ -40,6 +40,23 @@
        <span class="@pieces[i]"></span>
     }
 </div>
+
+<aside class="moves">
+    <h3>Moves</h3>
+    @if (State.Moves != null && State.Moves.Count > 0)
+    {
+        <ol>
+        @foreach (var m in State.Moves)
+        {
+            <li>@($"Turn {m.Turn}: Player {m.Player} — Col {m.Column + 1}, Row {m.Row}")</li>
+        }
+        </ol>
+    }
+    else
+    {
+        <div>No moves yet</div>
+    }
+</aside>
 @code {
     private string[] pieces = new string[42];
     private string winnerMessage = string.Empty;

@@ -28,3 +28,4 @@
 /Users/Michael/Documents/GitHub/CSE325/ConnectFour/obj/Debug/net8.0/ConnectFour.genruntimeconfig.cache
 /Users/Michael/Documents/GitHub/CSE325/ConnectFour/obj/Debug/net8.0/ref/ConnectFour.dll
 /Users/Michael/Documents/GitHub/CSE325/ConnectFour/obj/Debug/net8.0/scopedcss/Components/Board.razor.rz.scp.css
+/Users/Michael/Documents/GitHub/CSE325/ConnectFour/obj/Debug/net8.0/ConnectFour.sourcelink.json
